@@ -3,8 +3,6 @@
 .ctp-card h2{font-size:2.4em;line-height:1.15;margin:.1em 0}
 .ctp-card h3{margin-top:0}
 .ctp-card mark{background:linear-gradient(transparent 52%,#fde047 52%);color:inherit;padding:0 .1em;animation:ctpHighlight 1.2s ease both}
-.ctp-speed-slow .ctp-card *{animation-duration:2s!important}
-.ctp-speed-fast .ctp-card *{animation-duration:.45s!important}
 @keyframes ctpPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes ctpRise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes ctpSlide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
@@ -61,3 +59,5 @@
 .ctp-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid var(--background-modifier-border)}
 .ctp-row-desc{opacity:.75;font-size:.9em}
 @media(max-width:640px){.ctp-compare{grid-template-columns:1fr}.ctp-vs{text-align:center}.ctp-card{padding:18px}}
+.ctp-speed-slow .ctp-card.ctp-card *{animation-duration:2s}
+.ctp-speed-fast .ctp-card.ctp-card *{animation-duration:.45s}

@@ -1,5 +1,5 @@
 import { MarkdownView, Modal, Notice, Plugin, PluginSettingTab, Setting } from "obsidian";
-import type { App, Editor } from "obsidian";
+import type { App, Editor, SettingDefinitionItem } from "obsidian";
 
 const TEMPLATES = [
   {
@@ -1615,6 +1615,71 @@ class CreatorSettingTab extends PluginSettingTab {
 	constructor(app: App, plugin: DanielVerseCreatorTemplatePacksPlugin) {
 		super(app, plugin);
 		this.plugin = plugin;
+	}
+
+
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		return [
+			{
+				type: "group",
+				heading: "Appearance",
+				items: [
+					{
+						name: "Accent color 主題強調色",
+						desc: "Hex color, for example #f59e0b.",
+						control: { type: "text", key: "accent", defaultValue: "#f59e0b" },
+					},
+					{
+						name: "Animation speed 動畫速度",
+						control: {
+							type: "dropdown",
+							key: "speed",
+							defaultValue: "normal",
+							options: { slow: "慢 Slow", normal: "正常 Normal", fast: "快 Fast" },
+						},
+					},
+					{
+						name: "Default pack 預設企劃",
+						control: {
+							type: "dropdown",
+							key: "defaultPack",
+							defaultValue: "A",
+							options: { A: "A 知識圖表", B: "B 短影音", C: "C Faceless 數據" },
+						},
+					},
+				],
+			},
+			{
+				type: "group",
+				heading: "About",
+				items: [
+					{
+						name: "Support and other editions",
+						desc: "All 58 templates are free in this plugin. Optional commercial editions for other platforms are sold separately and are not required.",
+						action: () => {
+							window.open(STORE_URL, "_blank");
+						},
+					},
+				],
+			},
+		];
+	}
+
+	getControlValue(key: string): unknown {
+		return this.plugin.settings[key as keyof CreatorTemplateSettings];
+	}
+
+	async setControlValue(key: string, value: unknown): Promise<void> {
+		if (key === "accent") {
+			this.plugin.settings.accent = safeAccent(String(value));
+		} else if (key === "speed" && (value === "slow" || value === "normal" || value === "fast")) {
+			this.plugin.settings.speed = value;
+		} else if (key === "defaultPack" && (value === "A" || value === "B" || value === "C")) {
+			this.plugin.settings.defaultPack = value;
+		} else {
+			return;
+		}
+		await this.plugin.saveSettings();
 	}
 
 	display(): void {

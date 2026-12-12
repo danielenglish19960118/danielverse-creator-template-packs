@@ -1,6 +1,6 @@
 {
 	"name": "danielverse-creator-template-packs",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Insert animated cards, hooks, charts and timelines into notes, or copy HTML for OBS and screen recording. Includes 58 creator templates.",
 	"main": "main.js",
 	"license": "MIT",
