@@ -1,0 +1,20 @@
+{
+	"name": "danielverse-creator-template-packs",
+	"version": "1.0.0",
+	"description": "Insert animated cards, hooks, charts and timelines into notes, or copy HTML for OBS and screen recording. Includes 58 creator templates.",
+	"main": "main.js",
+	"license": "MIT",
+	"author": "Daniel Yang",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"version": "node version-bump.mjs && git add manifest.json versions.json"
+	},
+	"devDependencies": {
+		"@types/node": "^16.11.6",
+		"esbuild": "0.24.0",
+		"obsidian": "latest",
+		"tslib": "2.4.0",
+		"typescript": "^5.6.0"
+	}
+}
