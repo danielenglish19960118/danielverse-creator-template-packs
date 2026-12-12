@@ -1,7 +1,7 @@
 {
 	"id": "danielverse-creator-template-packs",
 	"name": "DanielVerse Creator Template Packs",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.4.0",
 	"description": "Insert animated cards, hooks, charts and timelines into notes, or copy HTML for OBS and screen recording. Includes 58 creator templates.",
 	"author": "Daniel Yang",

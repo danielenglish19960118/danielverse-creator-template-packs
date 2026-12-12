@@ -1130,7 +1130,13 @@ const ANIMATIONS = [
 ];
 
 function esc(value: unknown): string {
-	return String(value == null ? "" : value).replace(
+	const text =
+		typeof value === "string" ||
+		typeof value === "number" ||
+		typeof value === "boolean"
+			? String(value)
+			: "";
+	return text.replace(
 		/[&<>"']/g,
 		(c) =>
 			({
@@ -1139,7 +1145,7 @@ function esc(value: unknown): string {
 				">": "&gt;",
 				'"': "&quot;",
 				"'": "&#39;",
-			})[c] as string,
+			})[c],
 	);
 }
 
@@ -1298,17 +1304,11 @@ function renderCard(el: HTMLElement, d: CardData, accent: string): void {
 		const max = Math.max(...nums, 1);
 		const min = Math.min(...nums, 0);
 		card.createEl("h3", { text: title });
-		const svg = document.createElementNS(
-			"http://www.w3.org/2000/svg",
-			"svg",
-		);
-		svg.setAttribute("class", "ctp-line");
-		svg.setAttribute("viewBox", "0 0 600 200");
-		svg.setAttribute("preserveAspectRatio", "none");
-		const polyline = document.createElementNS(
-			"http://www.w3.org/2000/svg",
-			"polyline",
-		);
+		const svg = card.createSvg("svg", {
+			cls: "ctp-line",
+			attr: { viewBox: "0 0 600 200", preserveAspectRatio: "none" },
+		});
+		const polyline = svg.createSvg("polyline");
 		polyline.setAttribute(
 			"points",
 			nums
@@ -1318,8 +1318,6 @@ function renderCard(el: HTMLElement, d: CardData, accent: string): void {
 				)
 				.join(" "),
 		);
-		svg.appendChild(polyline);
-		card.appendChild(svg);
 		const labelRow = card.createDiv({ cls: "ctp-labels" });
 		labels.forEach((label) => labelRow.createSpan({ text: label }));
 		card.createEl("p", { text: body });
@@ -1522,10 +1520,10 @@ export default class DanielVerseCreatorTemplatePacksPlugin extends Plugin {
 		this.settings = {
 			accent: safeAccent(saved?.accent),
 			speed: ["slow", "normal", "fast"].includes(saved?.speed || "")
-				? (saved?.speed as string)
+				? (saved?.speed)
 				: "normal",
 			defaultPack: ["A", "B", "C"].includes(saved?.defaultPack || "")
-				? (saved?.defaultPack as string)
+				? (saved?.defaultPack)
 				: "A",
 		};
 
